@@ -37,5 +37,7 @@ TIMEZONE=Asia/Kolkata
 ## Run
 
 ```bash
-python bot.py
+python -m src.bot
 ```
+
+Unit tests belong in the `tests/` directory.

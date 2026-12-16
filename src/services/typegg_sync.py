@@ -1,7 +1,7 @@
 import aiohttp
 import logging
 
-from config import API_URL
+from ..config import API_URL
 
 log = logging.getLogger(__name__)
 

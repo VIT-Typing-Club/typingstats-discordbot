@@ -1,8 +1,8 @@
-from config import DISCORD_CHANNEL_ID
-from embeds.daily_leaderboard import create_daily_leaderboard_embed
-from embeds.daily_quote import create_daily_quote_embed
-from services.typingclub_api import get_daily_data
-from storage.state import load_state, save_state
+from ..config import DISCORD_CHANNEL_ID
+from ..embeds.daily_leaderboard import create_daily_leaderboard_embed
+from ..embeds.daily_quote import create_daily_quote_embed
+from ..services.typingclub_api import get_daily_data
+from ..storage.state import load_state, save_state
 
 
 async def get_channel(bot):
