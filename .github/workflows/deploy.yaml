@@ -23,8 +23,17 @@ jobs:
             --exclude='.env' \
             --exclude='.venv/' \
             --exclude='storage/state.json' \
+            --exclude='src/storage/state.json' \
             --exclude='.git/' \
             ./ /srv/typingclub-discordbot/
+
+      - name: Preserve existing application state
+        run: |
+          cd /srv/typingclub-discordbot
+          if [ -f storage/state.json ] && [ ! -f src/storage/state.json ]; then
+            mkdir -p src/storage
+            cp storage/state.json src/storage/state.json
+          fi
 
       - name: Install dependencies
         run: |

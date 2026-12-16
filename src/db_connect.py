@@ -1,7 +1,7 @@
 import asyncpg
 import logging
 
-from config import (
+from .config import (
     DATABASE_URL,
     DATABASE_USERNAME,
     DATABASE_PASSWORD,
