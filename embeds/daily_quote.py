@@ -12,12 +12,17 @@ def create_daily_quote_embed(quote: dict) -> discord.Embed:
     if len(text) > MAX_QUOTE_LENGTH:
         text = text[: MAX_QUOTE_LENGTH - 3] + "..."
 
+    quoted_text = "\n> ".join(text.splitlines())
+    if len(quoted_text) > MAX_QUOTE_LENGTH:
+        quoted_text = quoted_text[: MAX_QUOTE_LENGTH - 3]
+        quoted_text = quoted_text.rsplit("\n", 1)[0] + "..."
+
     now = discord.utils.utcnow()
-    words = len(text.split())
+    words = len(quoted_text.replace("\n> ", "\n").split())
 
     embed = discord.Embed(
         title="Daily Challenge",
-        description=f"<t:{int(now.timestamp())}:D>\n\n> {text}",
+        description=f"<t:{int(now.timestamp())}:D>\n\n> {quoted_text}",
         color=discord.Color.from_rgb(240, 185, 11),
     )
 
