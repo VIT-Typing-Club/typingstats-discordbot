@@ -40,4 +40,8 @@ TIMEZONE=Asia/Kolkata
 python -m src.bot
 ```
 
-Unit tests belong in the `tests/` directory.
+Run the unit tests with:
+
+```bash
+python -m unittest discover -s tests -v
+```
